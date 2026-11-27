@@ -53,6 +53,24 @@ function validerDonneesAjouterCommande()
 {
     $erreurs = [];
 
+    if (empty($_POST['clientId'])) {
+        $erreurs[] = 'Le client est requis.';
+    }
+    
+    if (empty($_POST['titre'])) {
+        $erreurs[] = 'Le titre de la commande est requis.';
+    } elseif (strlen($_POST['titre']) < 3 || strlen($_POST['titre']) > 255) {
+        $erreurs[] = 'Le titre de la commande doit contenir entre 3 et 255 caractères.';
+    } elseif (!preg_match('/\d/', $_POST['titre'])) {
+        $erreurs[] = 'Le titre de la commande doit contenir au moins un chiffre.';
+    }
+
+    if (empty($_POST['description'])) {
+        $erreurs[] = 'La description de la commande est requise.';
+    } elseif (strlen($_POST['description']) > 65535) {
+        $erreurs[] = 'La description de la commande doit contenir au maximum 65535 caractères.';
+    }
+
     return $erreurs;
 }
 
