@@ -83,6 +83,16 @@ function validerDonneesAjouterCommande()
 
 function ajouterCommande()
 {
+    bloquerSiNonConnecte();
+
+    // Juste les vendeurs peuvent ajouter des commandes
+    if ($_SESSION['utilisateur']['role'] !== 'vendeur') {
+        retournerMessageErreurSession(
+            ['Seuls les vendeurs peuvent ajouter des commandes.'],
+            'afficherPageCommandes'
+        );
+    }
+
     $erreurs = validerDonneesAjouterCommande();
     if (!empty($erreurs)) {
         retournerMessageErreurSession($erreurs, 'afficherPageAjouterCommande');
